@@ -28,14 +28,6 @@ adb shell settings delete secure is_enable_esim_for_user
 
 **验证**：`设置 → 我的设备 → Status → SIM 2 status` 应显示为外置卡的 profile；`pm list features` 应有 `android.hardware.telephony.euicc`。原生命令行探测见 [docs/analysis.md](docs/analysis.md)。
 
-| 恢复前 | 恢复后（原生 UI） |
-|---|---|
-| ![turn on eSIM](docs/img/turn-on-esim.png) | ![manage eSIM](docs/img/manage-esim.png) |
-
-修复后的「我的设备 → Status → EID」（中段已打码）：
-
-![status eid](docs/img/status-eid.png)
-
 ### 适用条件（全部满足才需要这条命令，也都由它解锁）
 
 1. **固件自带 LPA 栈**：`/product/priv-app/MIUIEsimLPA/`（`com.miui.euicc`）存在，且 `pm list features` 含 `android.hardware.telephony.euicc` —— HyperOS 4 EEA/Global 固件普遍满足（CN 固件多数不含，可参考 [tehcneko/XiaomiEsimLPA](https://github.com/tehcneko/XiaomiEsimLPA) 注入）
