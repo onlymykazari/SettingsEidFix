@@ -1,0 +1,9 @@
+# build outputs
+module/build/
+module/*.apk
+module/eidfix.keystore
+*.keystore
+# local python artifacts
+__pycache__/
+.DS_Store
+*.idsig
